@@ -1,0 +1,18 @@
+# Data and databases
+data/
+*.csv
+*.json
+*.db
+*.sqlite
+
+# Python environment & caching
+__pycache__/
+*.pyc
+.pytest_cache/
+env/
+venv/
+.env
+
+# OS specific files
+.DS_Store
+Thumbs.db
