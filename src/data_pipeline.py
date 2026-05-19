@@ -9,10 +9,10 @@ from nltk.tokenize import word_tokenize
 # Ensure necessary NLTK dependencies are loaded safely
 try:
     nltk.data.find('corpora/stopwords')
-    nltk.data.find('tokenizers/punkt')
+    nltk.data.find('tokenizers/punkt_tab')
 except LookupError:
     nltk.download('stopwords', quiet=True)
-    nltk.download('punkt', quiet=True)
+    nltk.download('punkt_tab', quiet=True)
 
 # 1. Application Configuration for the Target Ethiopian Banks
 APP_CONFIG = {
