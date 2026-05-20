@@ -72,5 +72,21 @@ Encountered Limitations & Structural Risk Mitigation
     API Rate Boundaries: The Google Play Store imposes occasional IP-based rate limiting during heavy query batches. The pipeline mitigates this by grouping target structures per bank and utilizing efficient, bulk-array calls rather than structural loop pagination.
 
     Character Truncation: Highly truncated or symbol-only reviews (e.g., 👍👍👍, ., ---) are cleanly filtered out during text processing blocks to maintain text data viability.
+    
+## Task 3: Relational Database Storage & Integrity
 
+### Database Infrastructure
+* **Engine Architecture:** PostgreSQL 
+* **Hosting Environment:** Cloud-Isolated Database Server Layer (Neon)
+* **Target Catalog Database:** `bank_reviews`
+
+### Schema Architecture Design
+The storage tier utilizes a normalized **Star Schema** pattern optimized for analytical reporting read speeds:
+1. `dim_banks` (Dimension): Holds institution reference keys (`bank_id`, `bank_name`, `app_name`).
+2. `fact_reviews` (Fact Table): Anchors raw text strings, temporal keys, metrics, and machine learning analytics outputs.
+
+### Environment Implementation & Deployment
+1. Database tables and validation indexes are fully initialized via the automated Python relational synchronization engine script (`src/db_loader.py`).
+2. Data migration from localized storage layers up to the cloud infrastructure uses high-speed atomic transactions (`psycopg2.extras.execute_values`).
+3. Verification and system metrics auditing are driven through isolated validation checks (`src/verify_db.py`).
 
